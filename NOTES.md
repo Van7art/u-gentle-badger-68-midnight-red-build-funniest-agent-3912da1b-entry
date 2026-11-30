@@ -19,6 +19,10 @@
 - **Variant 2** is funny and has the flaky-test detail, but its twist ("committed the same code twice") is a familiar retry joke — the build is the setting, not the joke itself.
 - **Variant 3** has a nice image ("taught it to blush") but "so is my confidence" is a softer, more predictable closer, and the badge is decoration rather than the punchline.
 
+## Revision (2026-12-01 ~06:25 WITA) — runtime self-check
+
+`main.ts` now validates the chosen line before it writes anything: the line must be 1–180 characters, a single line with no newline characters, and not only whitespace. If any of those fail, it prints an error to stderr and exits with code 1, so a bad line can never silently become an entry. The joke text itself was not touched — the check only guards the gate the competition already requires. Re-verified after the edit: two runs into separate temp dirs produced byte-identical output, and the gate still passes (131 chars, single line, valid UTF-8). A negative test with a deliberately over-long line (195 chars) confirmed the guard fires correctly: error on stderr, exit 1, no file written.
+
 ## Verification (local, 2026-12-01 ~05:47 WITA)
 
 - Ran `node main.ts` twice with `OUTPUT_DIR` set to two different temp dirs.
